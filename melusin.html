@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Melusin — Ravi(e) de te rencontrer, vraiment.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0E1220;--night2:#161C2E;--night3:#1E2438;
+  --peach:#E8A87C;--peach2:#F0C4A0;--peach3:#FBF0E8;
+  --cream:#F8F2EC;--gris:#8888A0;--gris2:#B0B0C0;--white:#FFFFFF;
+  --blue-night:#2C3E6B;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--cream);font-family:'Jost',sans-serif;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:999}
+.amb{position:fixed;border-radius:50%;filter:blur(130px);pointer-events:none;z-index:0}
+.amb-1{width:600px;height:600px;background:radial-gradient(circle,rgba(232,168,124,.08) 0%,transparent 70%);top:-150px;right:-150px;animation:drift 16s ease-in-out infinite}
+.amb-2{width:400px;height:400px;background:radial-gradient(circle,rgba(232,168,124,.05) 0%,transparent 70%);bottom:-80px;left:-100px;animation:drift 20s ease-in-out infinite reverse}
+@keyframes drift{0%,100%{transform:translate(0,0)}33%{transform:translate(25px,-18px)}66%{transform:translate(-18px,25px)}}
+
+nav{position:fixed;top:0;left:0;right:0;padding:22px 56px;display:flex;justify-content:space-between;align-items:center;z-index:100;background:rgba(14,18,32,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(232,168,124,.1)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;letter-spacing:4px;color:var(--peach);text-transform:uppercase}
+.nav-btn{border:1px solid rgba(232,168,124,.3);color:var(--peach);background:transparent;padding:10px 28px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .4s}
+.nav-btn:hover{background:var(--peach);color:var(--night);border-color:var(--peach)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding-top:80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,18,32,1) 0%,rgba(14,18,32,.97) 60%,rgba(14,18,32,.95) 100%);z-index:0}
+.hero-content{text-align:center;position:relative;z-index:1;padding:0 40px;max-width:900px}
+.hero-label{display:inline-flex;align-items:center;gap:12px;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:rgba(232,168,124,.7);margin-bottom:52px;opacity:0;animation:fadeUp .8s ease forwards .2s}
+.hero-label::before,.hero-label::after{content:'';width:36px;height:1px;background:rgba(232,168,124,.25)}
+.hero-title-wrap{margin-bottom:48px;opacity:0;animation:fadeUp 1s ease forwards .4s}
+.hero-title{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:.95}
+.title-line-1{display:block;font-size:clamp(56px,9vw,112px);color:var(--white);letter-spacing:-1px;text-shadow:0 2px 40px rgba(0,0,0,.8),0 0 80px rgba(0,0,0,.6)}
+.title-line-2{display:block;font-size:clamp(56px,9vw,112px);font-style:italic;color:var(--peach);letter-spacing:-1px;text-shadow:0 2px 40px rgba(0,0,0,.8),0 0 80px rgba(0,0,0,.6)}
+.hero-desc{font-size:17px;font-weight:200;line-height:1.85;color:rgba(248,242,236,.65);max-width:520px;margin:0 auto 56px;opacity:0;animation:fadeUp .8s ease forwards .65s}
+.hero-cta-wrap{display:flex;gap:20px;justify-content:center;align-items:center;opacity:0;animation:fadeUp .8s ease forwards .85s}
+.cta-peach{background:var(--peach);color:var(--night);padding:17px 44px;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:500;border:none;cursor:pointer;transition:all .4s}
+.cta-peach:hover{background:var(--peach2);transform:translateY(-2px);box-shadow:0 12px 40px rgba(232,168,124,.2)}
+.cta-ghost{font-size:12px;letter-spacing:1px;color:rgba(248,242,236,.35);background:none;border:none;cursor:pointer;font-family:'Jost',sans-serif;text-decoration:underline;text-underline-offset:4px}
+.scroll-hint{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);opacity:0;animation:fadeIn 1s ease forwards 1.4s;z-index:1}
+.scroll-line{width:1px;height:56px;background:linear-gradient(to bottom,var(--peach),transparent);animation:grow 2.5s ease-in-out infinite}
+@keyframes grow{0%{transform:scaleY(0);transform-origin:top;opacity:0}40%{transform:scaleY(1);transform-origin:top;opacity:1}60%{transform:scaleY(1);transform-origin:bottom;opacity:1}100%{transform:scaleY(0);transform-origin:bottom;opacity:0}}
+
+.sec{padding:120px 56px;position:relative;z-index:1}
+.sec-alt{background:var(--night2)}
+.tag{display:block;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--peach);margin-bottom:24px;opacity:.8}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4.5vw,54px);font-weight:300;line-height:1.15;margin-bottom:56px;max-width:560px}
+.sec-title em{font-style:italic;color:var(--peach)}
+.inner{max-width:1100px;margin:0 auto}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+
+/* PROMESSE */
+.promise-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,44px);font-weight:300;line-height:1.45;color:var(--cream);margin-bottom:24px}
+.promise-quote em{font-style:italic;color:var(--peach)}
+.promise-body{font-size:15px;font-weight:200;line-height:1.9;color:var(--gris)}
+.stats{display:flex;flex-direction:column;gap:0}
+.stat-r{padding:24px 0;border-bottom:1px solid rgba(232,168,124,.08)}
+.stat-r:first-child{border-top:1px solid rgba(232,168,124,.08)}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;font-style:italic;color:var(--peach);line-height:1;margin-bottom:5px}
+.stat-lbl{font-size:12px;font-weight:200;color:var(--gris);letter-spacing:.5px}
+
+/* MECANIQUE */
+.mec-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(232,168,124,.07)}
+.mec-step{background:var(--night);padding:40px 28px;transition:background .4s}
+.mec-step:hover{background:var(--night2)}
+.mec-num{font-family:'Cormorant Garamond',serif;font-size:64px;font-style:italic;color:rgba(232,168,124,.1);line-height:1;margin-bottom:16px}
+.mec-title{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--cream);margin-bottom:10px}
+.mec-text{font-size:13px;font-weight:200;line-height:1.8;color:var(--gris)}
+
+/* PROFIL */
+.profile-card{background:var(--night);border:1px solid rgba(232,168,124,.15);overflow:hidden;animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.card-top{background:var(--peach);padding:9px 18px;display:flex;justify-content:space-between;align-items:center}
+.card-top-l{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--night);font-weight:500}
+.card-top-r{font-size:9px;color:rgba(14,18,32,.5)}
+.card-img{width:100%;height:190px;background:linear-gradient(135deg,#1a1f30,#232840,#1a1f30);display:flex;align-items:center;justify-content:center;font-size:60px;position:relative}
+.card-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,var(--night) 100%)}
+.card-body{padding:22px}
+.card-name{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--cream);margin-bottom:3px}
+.card-tag{font-size:9px;letter-spacing:2px;color:var(--peach);text-transform:uppercase;margin-bottom:12px}
+.card-bio{font-size:13px;font-weight:200;line-height:1.7;color:var(--gris);margin-bottom:16px;font-style:italic;font-family:'Cormorant Garamond',serif}
+.card-vid{background:rgba(232,168,124,.05);border:1px solid rgba(232,168,124,.1);padding:12px 16px;display:flex;align-items:center;gap:12px;margin-bottom:16px;cursor:pointer;transition:background .3s}
+.card-vid:hover{background:rgba(232,168,124,.09)}
+.play{width:28px;height:28px;border:1px solid var(--peach);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--peach);flex-shrink:0}
+.vid-text{font-size:11px;color:rgba(232,168,124,.6)}
+.card-acts{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.btn-pass{background:transparent;border:1px solid rgba(232,168,124,.1);color:rgba(248,242,236,.22);padding:12px;font-family:'Jost',sans-serif;font-size:11px;cursor:pointer;transition:all .3s;letter-spacing:1px}
+.btn-heart{background:var(--peach);color:var(--night);border:none;padding:12px;font-family:'Jost',sans-serif;font-size:11px;font-weight:500;cursor:pointer;letter-spacing:2px;text-transform:uppercase;transition:all .3s}
+.btn-heart:hover{background:var(--peach2);transform:translateY(-1px)}
+.feats{display:flex;flex-direction:column;gap:14px;margin-top:32px}
+.feat{display:flex;align-items:flex-start;gap:12px}
+.feat-dot{width:5px;height:5px;background:var(--peach);border-radius:50%;margin-top:7px;flex-shrink:0}
+.feat-text{font-size:13px;font-weight:200;color:rgba(248,242,236,.58);line-height:1.6}
+
+/* PILLARS */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(232,168,124,.07)}
+.pillar{background:var(--night2);padding:32px 22px}
+.pillar-icon{font-size:24px;margin-bottom:12px}
+.pillar-title{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--cream);margin-bottom:8px}
+.pillar-text{font-size:13px;font-weight:200;color:var(--gris);line-height:1.7}
+
+/* INSCRIPTION */
+.inscription{padding:120px 56px;background:linear-gradient(135deg,#1A1520,#0E1220,#1A1015);text-align:center;position:relative;overflow:hidden;z-index:1}
+.inscription::before{content:'MELUSIN';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Cormorant Garamond',serif;font-size:20vw;font-weight:300;color:rgba(232,168,124,.025);white-space:nowrap;pointer-events:none;letter-spacing:14px}
+.ins-inner{position:relative;z-index:1;max-width:540px;margin:0 auto}
+.ins-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,6vw,64px);font-weight:300;line-height:1.1;margin-bottom:14px}
+.ins-title em{font-style:italic;color:var(--peach)}
+.ins-sub{font-size:15px;font-weight:200;color:var(--gris);margin-bottom:44px;line-height:1.8}
+.ins-tabs{display:inline-flex;border:1px solid rgba(232,168,124,.18);margin-bottom:32px}
+.ins-tab{padding:10px 26px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border:none;background:transparent;color:var(--gris);transition:all .3s}
+.ins-tab.active{background:var(--peach);color:var(--night);font-weight:500}
+.ins-form{display:flex;flex-direction:column;gap:10px;max-width:400px;margin:0 auto 16px}
+.ins-input{background:rgba(232,168,124,.04);border:1px solid rgba(232,168,124,.13);padding:15px 18px;font-family:'Jost',sans-serif;font-size:13px;font-weight:200;color:var(--cream);outline:none;transition:border-color .3s}
+.ins-input::placeholder{color:rgba(248,242,236,.16)}
+.ins-input:focus{border-color:var(--peach)}
+.ins-submit{background:var(--peach);color:var(--night);border:none;padding:15px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:500;cursor:pointer;transition:all .4s}
+.ins-submit:hover{background:var(--peach2);transform:translateY(-1px);box-shadow:0 8px 30px rgba(232,168,124,.2)}
+.ins-note{font-size:11px;color:rgba(248,242,236,.16);letter-spacing:.5px}
+
+footer{background:#080B12;padding:32px 56px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(232,168,124,.07);position:relative;z-index:1}
+.foot-logo{font-family:'Cormorant Garamond',serif;font-size:16px;letter-spacing:3px;color:var(--peach);text-transform:uppercase}
+.foot-txt{font-size:11px;color:rgba(248,242,236,.13)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.reveal{opacity:0;transform:translateY(22px);transition:all .9s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+  nav{padding:18px 24px}
+  .sec,.inscription{padding:90px 28px}
+  .grid-2{grid-template-columns:1fr;gap:56px}
+  .mec-steps,.pillars{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:12px;text-align:center;padding:28px 24px}
+  .ins-tabs{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="amb amb-1"></div>
+<div class="amb amb-2"></div>
+
+<nav>
+  <div class="logo">Melusin</div>
+  <button class="nav-btn" onclick="document.querySelector('.inscription').scrollIntoView({behavior:'smooth'})">Je crée du contenu</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-label">Pour les créateurs · Lancement 2026</div>
+    <div class="hero-title-wrap">
+      <h1 class="hero-title">
+        <span class="title-line-1">Ravi(e) de te</span>
+        <span class="title-line-2">rencontrer,<br>vraiment.</span>
+      </h1>
+    </div>
+    <p class="hero-desc">Tu es bien plus que ton image publique. Melusin est l'endroit où les gens te découvrent vraiment — en 30 secondes, sans filtre, sans agence.</p>
+    <div class="hero-cta-wrap">
+      <button class="cta-peach" onclick="document.querySelector('.inscription').scrollIntoView({behavior:'smooth'})">Rejoindre en fondateur(trice)</button>
+      <button class="cta-ghost" onclick="document.querySelector('#mec').scrollIntoView({behavior:'smooth'})">Comment ça marche</button>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div></div>
+</section>
+
+<!-- PROMESSE -->
+<section class="sec sec-alt">
+  <div class="inner grid-2">
+    <div>
+      <h2 class="promise-quote reveal">Tu cherches une connexion <em>réelle.</em><br>Pas une image construite.</h2>
+      <p class="promise-body reveal">Sur les autres plateformes les agences répondent à ta place. Les chatbots remplacent ta voix. Melusin existe pour une seule raison — te mettre en présence d'un humain vrai, qui choisit d'être là.</p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat-r"><div class="stat-num">1</div><div class="stat-lbl">Créateur présenté par jour. Pas plus.</div></div>
+      <div class="stat-r"><div class="stat-num">60"</div><div class="stat-lbl">Une vidéo. Toi. Sans script.</div></div>
+      <div class="stat-r"><div class="stat-num">0</div><div class="stat-lbl">Algorithme. Zéro favoritisme.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MECANIQUE -->
+<section class="sec" id="mec">
+  <div class="inner">
+    <span class="tag reveal">La mécanique</span>
+    <h2 class="sec-title reveal" style="color:var(--white)">Aussi simple qu'une <em>vraie rencontre.</em></h2>
+    <div class="mec-steps reveal">
+      <div class="mec-step">
+        <div class="mec-num">I</div>
+        <div class="mec-title">Ta langue. C'est tout.</div>
+        <p class="mec-text">Tu choisis la langue dans laquelle tu veux être découvert(e). Rien d'autre. Pas de filtre qui réduit une personne à des cases.</p>
+      </div>
+      <div class="mec-step">
+        <div class="mec-num">II</div>
+        <div class="mec-title">Le hasard te présente.</div>
+        <p class="mec-text">Chaque matin un utilisateur reçoit ta vidéo de 30 secondes. Tes mots à toi. Pas ton meilleur angle — toi, comme tu es. Il a 24 heures pour décider.</p>
+      </div>
+      <div class="mec-step">
+        <div class="mec-num">III</div>
+        <div class="mec-title">❤ ou il passe.</div>
+        <p class="mec-text">Un seul choix. Pas de retour arrière. Chaque personne qui te suit t'a vraiment choisie. La rareté crée la valeur.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="sec sec-alt">
+  <div class="inner grid-2">
+    <div class="profile-card reveal">
+      <div class="card-top">
+        <div class="card-top-l">Découverte du jour</div>
+        <div class="card-top-r">Paris</div>
+      </div>
+      <div class="card-img">✨</div>
+      <div class="card-body">
+        <div class="card-name">Léa D.</div>
+        <div class="card-tag">Créatrice · Lifestyle · 11 mois</div>
+        <p class="card-bio">"Je crée du contenu sur plein de sujets. Ce que je suis vraiment, c'est bien plus complexe que ce que mes réseaux montrent."</p>
+        <div class="card-vid">
+          <div class="play">▶</div>
+          <div class="vid-text">Sa présentation · 28 secondes</div>
+        </div>
+        <div class="card-acts">
+          <button class="btn-pass">Passer</button>
+          <button class="btn-heart">❤ Melusin</button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <span class="tag reveal">Pour les créateurs</span>
+      <h2 class="sec-title reveal" style="margin-bottom:16px">Tu es <em>plus</em> que<br>ton image.</h2>
+      <p class="reveal" style="font-size:14px;font-weight:200;line-height:1.9;color:var(--gris)">Melusin est le premier endroit où un créateur est découvert pour qui il est vraiment — pas pour ce que l'algorithme a décidé de montrer de lui.</p>
+      <div class="feats">
+        <div class="feat reveal"><div class="feat-dot"></div><p class="feat-text">Une vidéo de 30 secondes. Pas de budget production, pas de stratégie.</p></div>
+        <div class="feat reveal"><div class="feat-dot"></div><p class="feat-text">Chaque personne qui te suit t'a vraiment choisi(e) après t'avoir vu(e).</p></div>
+        <div class="feat reveal"><div class="feat-dot"></div><p class="feat-text">Mode discrétion — tu actives toi-même ta visibilité.</p></div>
+        <div class="feat reveal"><div class="feat-dot"></div><p class="feat-text">Les créateurs fondateurs accèdent gratuitement jusqu'au lancement.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ETHIQUE -->
+<section class="sec" style="text-align:center">
+  <div class="inner">
+    <span class="tag reveal" style="text-align:center;display:block">Notre vision</span>
+    <h2 class="sec-title reveal" style="margin:0 auto 48px;text-align:center;max-width:640px;color:var(--white)">Une vision <em>différente</em><br>d'un marché qui en avait besoin.</h2>
+    <div class="pillars reveal">
+      <div class="pillar"><div class="pillar-icon">🛡️</div><div class="pillar-title">Authenticité vérifiée</div><p class="pillar-text">Pas d'agences. Pas de chatters. Pas de bots. Chaque profil est une personne réelle qui a choisi d'être là.</p></div>
+      <div class="pillar"><div class="pillar-icon">⚖️</div><div class="pillar-title">Rotation équitable</div><p class="pillar-text">Peu importe ta notoriété ailleurs. Sur Melusin tout le monde repart de zéro. Le hasard décide.</p></div>
+      <div class="pillar"><div class="pillar-icon">🔒</div><div class="pillar-title">Discrétion totale</div><p class="pillar-text">Mode invisible activable. Filtre géographique. Tu choisis qui te voit, quand, et comment.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSCRIPTION -->
+<section class="inscription">
+  <div class="ins-inner">
+    <h2 class="ins-title reveal">Prêt(e) à être<br><em>découvert(e) ?</em></h2>
+    <p class="ins-sub reveal">Rejoins les créateurs fondateurs. Accès gratuit. En avant-première.</p>
+    <div class="ins-tabs reveal">
+      <button class="ins-tab active" onclick="setTab(this,'creator')">Je crée du contenu</button>
+      <button class="ins-tab" onclick="setTab(this,'user')">Je découvre</button>
+    </div>
+    <div class="ins-form reveal">
+      <input type="text" class="ins-input" placeholder="Ton prénom" id="insName">
+      <input type="email" class="ins-input" placeholder="Ton adresse email" id="insEmail">
+      <div id="creatorFields"><input type="text" class="ins-input" id="insLink" placeholder="Ton lien (Instagram, TikTok, YouTube…)" style="width:100%"></div>
+      <button class="ins-submit" onclick="handleIns()">Rejoindre · Melusin</button>
+    </div>
+    <p class="ins-note reveal">Aucun spam · Accès avant lancement</p>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">Melusin</div>
+  <div class="foot-txt">© 2026 Melusin · Mentions légales · Confidentialité</div>
+</footer>
+
+<script>
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*80)});
+},{threshold:.08});
+reveals.forEach(el=>obs.observe(el));
+
+function setTab(btn,type){
+  document.querySelectorAll('.ins-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('creatorFields').style.display=type==='creator'?'block':'none';
+}
+
+function handleIns(){
+  const email=document.getElementById('insEmail').value;
+  if(!email)return;
+  const btn=document.querySelector('.ins-submit');
+  btn.textContent='✓ À bientôt';
+  btn.style.background='rgba(232,168,124,.3)';btn.style.color='var(--peach)';
+  setTimeout(()=>{
+    btn.textContent='Rejoindre · Melusin';btn.style.background='';btn.style.color='';
+    ['insEmail','insName','insLink'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
+  },3000);
+}
+</script>
+</body>
+</html>
